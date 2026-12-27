@@ -65,7 +65,29 @@
 
         <section class="portfolio-section" aria-labelledby="cc-2-heading">
             <h2 id="cc-2-heading">CC.2</h2>
-            <p data-i18n="portfolioToFollow">To follow.</p>
+            <div class="portfolio-grid">
+                <figure class="portfolio-chart">
+                    <h3>Debt in France</h3>
+                    <div class="chart-render" data-chart-spec="assignments/week-2/wk2_chart_1.json">
+                        <p class="chart-status" data-i18n="chartLoading">Loading chart…</p>
+                    </div>
+                    <figcaption>
+                        <span>Source: Insee via Economics Observatory API.</span>
+                        <a href="assignments/week-2/wk2_chart_1.json" data-i18n="chartSpecLink">View chart specification</a>
+                    </figcaption>
+                </figure>
+
+                <figure class="portfolio-chart">
+                    <h3>GDP growth in France</h3>
+                    <div class="chart-render" data-chart-spec="assignments/week-2/wk2_chart_2.json">
+                        <p class="chart-status" data-i18n="chartLoading">Loading chart…</p>
+                    </div>
+                    <figcaption>
+                        <span>Source: Insee via Economics Observatory API.</span>
+                        <a href="assignments/week-2/wk2_chart_2.json" data-i18n="chartSpecLink">View chart specification</a>
+                    </figcaption>
+                </figure>
+            </div>
         </section>
 
         <section class="portfolio-section" aria-labelledby="cc-3-heading">
@@ -156,7 +178,7 @@
                 spec.mark.color = "#a94f12";
                 spec.encoding.x.title = axisLabels.country || "Country";
                 spec.encoding.y.title = axisLabels.gdp || "GDP per capita";
-            } else {
+            } else if (container.dataset.chartKind === "gdp-over-time") {
                 spec.encoding.x.title = axisLabels.year || "Year";
                 spec.encoding.y.title = axisLabels.gdp || "GDP per capita";
                 spec.encoding.color.title = axisLabels.country || "Country";
