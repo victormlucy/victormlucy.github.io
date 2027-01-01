@@ -1,0 +1,37 @@
+{
+  "title": "Canadian federal transfers by benefit",
+  "width": 700,
+  "height": 400,
+  "data": {
+    "url": "https://raw.githubusercontent.com/victormlucy/victormlucy.github.io/refs/heads/main/major_transfers_to_persons_tidy.csv",
+    "format": {
+      "type": "csv",
+      "parse": {"fiscal_year_start": "number", "millions_cad": "number"}
+    }
+  },
+  "mark": {"type": "line"},
+  "encoding": {
+    "x": {
+      "field": "fiscal_year_start",
+      "type": "quantitative",
+      "axis": {"title": "Fiscal year starting", "format": "d"}
+    },
+    "y": {
+      "field": "millions_cad",
+      "type": "quantitative",
+      "axis": {"title": "Nominal spending (millions CAD)", "format": ",.0f"}
+    },
+    "color": {"field": "benefit", "type": "nominal", "title": "Benefit"},
+    "tooltip": [
+      {"field": "year", "type": "nominal", "title": "Fiscal year"},
+      {"field": "benefit", "type": "nominal", "title": "Benefit"},
+      {
+        "field": "millions_cad",
+        "type": "quantitative",
+        "title": "Millions CAD",
+        "format": ",.0f"
+      }
+    ]
+  },
+  "config": {}
+}
