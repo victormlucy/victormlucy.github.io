@@ -9,8 +9,8 @@
     "color": "#000000",
     "subtitleColor": "#000000"
   },
-  "height": "250",
-  "width": "container",
+  "height": 250,
+  "width": 420,
   "autosize": {
     "type": "fit",
     "contains": "padding",
@@ -30,7 +30,7 @@
   "mark": {
     "type": "line",
     "color": "#f4134d",
-    "strokeWidth": "2"
+    "strokeWidth": 2
   },
   "encoding": {
     "x": {
