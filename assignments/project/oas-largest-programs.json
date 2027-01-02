@@ -1,0 +1,72 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "project_data/oas-major-programs-2026-27.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "estimate_billions": "number"
+      }
+    }
+  },
+  "width": 720,
+  "height": 320,
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 2
+  },
+  "encoding": {
+    "y": {
+      "field": "program",
+      "type": "nominal",
+      "sort": {
+        "field": "estimate_billions",
+        "op": "max",
+        "order": "descending"
+      },
+      "axis": {
+        "title": null,
+        "labelLimit": 260
+      }
+    },
+    "x": {
+      "field": "estimate_billions",
+      "type": "quantitative",
+      "scale": {
+        "zero": true
+      },
+      "axis": {
+        "title": "2026–27 Main Estimates (billions of CAD)",
+        "format": "$,.0f"
+      }
+    },
+    "color": {
+      "field": "highlight",
+      "type": "nominal",
+      "scale": {
+        "domain": ["OAS", "Other"],
+        "range": ["#e66a1e", "#287c79"]
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "program",
+        "type": "nominal",
+        "title": "Statutory transfer"
+      },
+      {
+        "field": "estimate_billions",
+        "type": "quantitative",
+        "title": "2026–27 estimate",
+        "format": "$,.2f"
+      }
+    ]
+  },
+  "usermeta": {
+    "source": "https://open.canada.ca/data/dataset/a35cf382-690c-4221-a971-cf0fd189a46f",
+    "source_title": "GC InfoBase, Estimates – Statutory Forecasts from 2013–14 to 2026–27",
+    "source_data": "https://open.canada.ca/data/dataset/a35cf382-690c-4221-a971-cf0fd189a46f/resource/aefee504-b570-4deb-9b7e-da219fb94ef1/download/sa_al_en.csv",
+    "method": "Filters the GC InfoBase statutory-forecasts CSV to fiscal year 2026–27 and the Main Estimates, then selects six large statutory transfer lines. The chart excludes total budgetary spending, debt interest, and non-transfer items; it is not a ranking of every federal program."
+  }
+}

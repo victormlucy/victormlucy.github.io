@@ -1,0 +1,79 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "project_data/oas-net-worth-by-age.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "median_net_worth": "number"
+      }
+    }
+  },
+  "width": 720,
+  "height": 320,
+  "mark": {
+    "type": "line",
+    "point": {
+      "filled": true,
+      "size": 45
+    },
+    "strokeWidth": 2.5
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "axis": {
+        "title": "Survey year",
+        "format": "d",
+        "tickMinStep": 1
+      }
+    },
+    "y": {
+      "field": "median_net_worth",
+      "type": "quantitative",
+      "scale": {
+        "zero": true
+      },
+      "axis": {
+        "title": "Median net worth (2023 CAD)",
+        "format": "$,.0f"
+      }
+    },
+    "color": {
+      "field": "age_group",
+      "type": "nominal",
+      "title": "Age of major income earner",
+      "scale": {
+        "domain": ["Under 35 years", "35 to 44 years", "45 to 54 years", "55 to 64 years", "65 years and older"],
+        "range": ["#287c79", "#8a9b91", "#8a745f", "#556b8d", "#e66a1e"]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "year",
+        "type": "quantitative",
+        "title": "Survey year",
+        "format": "d"
+      },
+      {
+        "field": "age_group",
+        "type": "nominal",
+        "title": "Age group"
+      },
+      {
+        "field": "median_net_worth",
+        "type": "quantitative",
+        "title": "Median net worth",
+        "format": "$,.0f"
+      }
+    ]
+  },
+  "usermeta": {
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110001601",
+    "source_title": "Statistics Canada, Survey of Financial Security, table 11-10-0016-01",
+    "source_data": "https://www150.statcan.gc.ca/n1/tbl/csv/11100016-eng.zip",
+    "method": "Shows the median net worth of economic families and persons not in an economic family in 2023 constant dollars for survey years 1999, 2005, 2012, 2016, 2019 and 2023. Age refers to the major income earner. For net worth, the median includes zero values. The table excludes OAS, GIS, Spouse's Allowance and CPP/QPP assets."
+  }
+}

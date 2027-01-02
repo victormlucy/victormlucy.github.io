@@ -1,0 +1,84 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "project_data/oas-poverty-by-age.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "rate_percent": "number"
+      }
+    }
+  },
+  "width": 720,
+  "height": 320,
+  "mark": {
+    "type": "line",
+    "point": {
+      "filled": true,
+      "size": 45
+    },
+    "strokeWidth": 2.5
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "axis": {
+        "title": "Income year",
+        "format": "d",
+        "tickMinStep": 1
+      }
+    },
+    "y": {
+      "field": "rate_percent",
+      "type": "quantitative",
+      "scale": {
+        "zero": true
+      },
+      "axis": {
+        "title": "People below the Market Basket Measure (%)",
+        "format": ".0f"
+      }
+    },
+    "color": {
+      "field": "age_group",
+      "type": "nominal",
+      "title": "Age group",
+      "scale": {
+        "domain": ["Under 18", "18–64", "65 and over"],
+        "range": ["#287c79", "#8a745f", "#e66a1e"]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "year",
+        "type": "quantitative",
+        "title": "Income year",
+        "format": "d"
+      },
+      {
+        "field": "age_group",
+        "type": "nominal",
+        "title": "Age group"
+      },
+      {
+        "field": "rate_percent",
+        "type": "quantitative",
+        "title": "Low-income rate",
+        "format": ".1f"
+      },
+      {
+        "field": "quality",
+        "type": "nominal",
+        "title": "Data quality"
+      }
+    ]
+  },
+  "usermeta": {
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110013501",
+    "source_title": "Statistics Canada, table 11-10-0135-01",
+    "source_data": "https://www150.statcan.gc.ca/n1/tbl/csv/11100135-eng.zip",
+    "method": "Selects the percentage of persons in low income under the Market Basket Measure, 2023 base, for Canada and three age groups. The published series runs from 2020 through 2024. This is a recent comparison, not a long-run trend; Statistics Canada's data-quality flags are retained in the CSV."
+  }
+}

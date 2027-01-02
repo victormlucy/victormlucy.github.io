@@ -1,0 +1,97 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "project_data/oas-cost-share-gdp.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "percent_gdp": "number"
+      }
+    }
+  },
+  "width": 720,
+  "height": 320,
+  "mark": {
+    "type": "line",
+    "strokeWidth": 2.5
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "axis": {
+        "title": "Calendar year",
+        "format": "d",
+        "tickMinStep": 5
+      }
+    },
+    "y": {
+      "field": "percent_gdp",
+      "type": "quantitative",
+      "scale": {
+        "zero": true
+      },
+      "axis": {
+        "title": "Expenditure as a share of GDP (%)",
+        "format": ".1f"
+      }
+    },
+    "color": {
+      "field": "series",
+      "type": "nominal",
+      "title": "OAS programme measure",
+      "scale": {
+        "domain": ["OAS basic pension", "OAS program total"],
+        "range": ["#e66a1e", "#287c79"]
+      }
+    },
+    "strokeDash": {
+      "field": "phase",
+      "type": "nominal",
+      "scale": {
+        "domain": ["Historical", "Projection"],
+        "range": [[1, 0], [6, 4]]
+      },
+      "legend": null
+    },
+    "detail": [
+      {
+        "field": "series"
+      },
+      {
+        "field": "phase"
+      }
+    ],
+    "tooltip": [
+      {
+        "field": "year",
+        "type": "quantitative",
+        "title": "Calendar year",
+        "format": "d"
+      },
+      {
+        "field": "series",
+        "type": "nominal",
+        "title": "Measure"
+      },
+      {
+        "field": "phase",
+        "type": "nominal",
+        "title": "Status"
+      },
+      {
+        "field": "percent_gdp",
+        "type": "quantitative",
+        "title": "Share of GDP",
+        "format": ".2f"
+      }
+    ]
+  },
+  "usermeta": {
+    "source": "https://www.osfi-bsif.gc.ca/en/oca/actuarial-reports/actuarial-report-19th-old-age-security-program-31-december-2024",
+    "source_title": "Office of the Chief Actuary, 19th Actuarial Report on the Old Age Security Program",
+    "source_data": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/oas19-sv19-en.pdf",
+    "method": "Extracts the reported OAS basic-pension share of GDP and total OAS-program share (OAS, GIS, Allowance and administrative expenses) from tables 10 and 11. The report's historical basic-pension values are gross, before recovery tax; dotted values are actuarial projections. The report provides selected years rather than annual observations for all periods."
+  }
+}

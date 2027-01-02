@@ -1,0 +1,78 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "project_data/oas-life-expectancy-age65.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year_midpoint": "number",
+        "life_expectancy": "number"
+      }
+    }
+  },
+  "width": 720,
+  "height": 320,
+  "mark": {
+    "type": "line",
+    "point": {
+      "filled": true,
+      "size": 35
+    },
+    "strokeWidth": 2.5
+  },
+  "encoding": {
+    "x": {
+      "field": "year_midpoint",
+      "type": "quantitative",
+      "axis": {
+        "title": "Midpoint of three-year reference period",
+        "format": "d",
+        "tickMinStep": 5
+      }
+    },
+    "y": {
+      "field": "life_expectancy",
+      "type": "quantitative",
+      "scale": {
+        "zero": false
+      },
+      "axis": {
+        "title": "Additional years expected at age 65",
+        "format": ".0f"
+      }
+    },
+    "color": {
+      "field": "sex",
+      "type": "nominal",
+      "title": "Sex",
+      "scale": {
+        "domain": ["Males", "Females"],
+        "range": ["#287c79", "#e66a1e"]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "period",
+        "type": "nominal",
+        "title": "Reference period"
+      },
+      {
+        "field": "sex",
+        "type": "nominal",
+        "title": "Sex"
+      },
+      {
+        "field": "life_expectancy",
+        "type": "quantitative",
+        "title": "Life expectancy at 65",
+        "format": ".2f"
+      }
+    ]
+  },
+  "usermeta": {
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310011401",
+    "source_title": "Statistics Canada, table 13-10-0114-01",
+    "source_data": "https://www150.statcan.gc.ca/n1/tbl/csv/13100114-eng.zip",
+    "method": "Uses complete-life-table estimates of remaining life expectancy at age 65 for males and females, Canada. Each observation is a three-year reference period; the plotted year is its midpoint. The table's current comparable series begins in 1980/1982 and ends in 2022/2024."
+  }
+}

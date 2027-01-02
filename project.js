@@ -147,17 +147,12 @@
         }
 
         const spec = await response.json();
-        const incomes = Array.from({ length: 101 }, (_, index) => ({ income: index * 2000 }));
 
         if (container.dataset.chartSpec.endsWith("oas-benefit-by-income.json")) {
             spec.data.values = Array.from({ length: 221 }, (_, index) => ({ income: index * 2000 }));
             spec.params.forEach((parameter) => {
                 delete parameter.bind;
             });
-        } else if (container.dataset.chartSpec.endsWith("oas-rate-scenarios.json")) {
-            spec.data.values = incomes.flatMap(({ income }) =>
-                [15, 20, 25].map((rate) => ({ income, rate }))
-            );
         }
 
         spec.width = Math.max(220, Math.floor(container.clientWidth - 32));

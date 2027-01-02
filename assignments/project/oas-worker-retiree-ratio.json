@@ -1,0 +1,95 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "project_data/oas-worker-retiree-ratio.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "workers_per_65plus": "number"
+      }
+    }
+  },
+  "width": 720,
+  "height": 320,
+  "mark": {
+    "type": "line",
+    "strokeWidth": 2.5
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "axis": {
+        "title": "Year",
+        "format": "d",
+        "tickMinStep": 5
+      }
+    },
+    "y": {
+      "field": "workers_per_65plus",
+      "type": "quantitative",
+      "scale": {
+        "zero": true
+      },
+      "axis": {
+        "title": "People aged 20–64 per person aged 65+",
+        "format": ".1f"
+      }
+    },
+    "color": {
+      "field": "phase",
+      "type": "nominal",
+      "title": "Series",
+      "scale": {
+        "domain": ["Observed", "Projection (M1)"],
+        "range": ["#e66a1e", "#287c79"]
+      }
+    },
+    "strokeDash": {
+      "field": "phase",
+      "type": "nominal",
+      "scale": {
+        "domain": ["Observed", "Projection (M1)"],
+        "range": [[1, 0], [6, 4]]
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "year",
+        "type": "quantitative",
+        "title": "Year",
+        "format": "d"
+      },
+      {
+        "field": "phase",
+        "type": "nominal",
+        "title": "Series"
+      },
+      {
+        "field": "workers_per_65plus",
+        "type": "quantitative",
+        "title": "20–64 population per 65+ person",
+        "format": ".2f"
+      }
+    ]
+  },
+  "usermeta": {
+    "sources": [
+      {
+        "title": "Statistics Canada, table 17-10-0005-01",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000501"
+      },
+      {
+        "title": "Statistics Canada, table 17-10-0057-01",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710005701"
+      }
+    ],
+    "source_data": [
+      "https://www150.statcan.gc.ca/n1/tbl/csv/17100005-eng.zip",
+      "https://www150.statcan.gc.ca/n1/tbl/csv/17100057-eng.zip"
+    ],
+    "method": "For observed years, sums Canada's July 1 population estimates for ages 20–64 and divides by the 65-and-over estimate. For 2025–2075, it applies the same calculation to Statistics Canada's M1 medium-growth projection; age-specific projected values are in thousands, which cancels in the ratio. This is a demographic ratio, not the number of employed contributors per pension recipient."
+  }
+}

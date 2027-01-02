@@ -1,0 +1,86 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "project_data/oas-cra-net-by-income.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "band_order": "number",
+        "oas_returns": "number",
+        "gross_oas_per_recipient": "number",
+        "repayment_per_oas_recipient": "number",
+        "estimated_net_oas_per_recipient": "number"
+      }
+    }
+  },
+  "width": 720,
+  "height": 460,
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 2,
+    "color": "#e66a1e"
+  },
+  "encoding": {
+    "y": {
+      "field": "income_band",
+      "type": "ordinal",
+      "sort": {
+        "field": "band_order",
+        "op": "min",
+        "order": "ascending"
+      },
+      "axis": {
+        "title": "CRA total-income band (CAD)",
+        "labelLimit": 175
+      }
+    },
+    "x": {
+      "field": "estimated_net_oas_per_recipient",
+      "type": "quantitative",
+      "scale": {
+        "zero": true
+      },
+      "axis": {
+        "title": "Estimated annual OAS after repayment (CAD)",
+        "format": "$,.0f"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "income_band",
+        "type": "nominal",
+        "title": "CRA total-income band"
+      },
+      {
+        "field": "estimated_net_oas_per_recipient",
+        "type": "quantitative",
+        "title": "Estimated net OAS per recipient",
+        "format": "$,.0f"
+      },
+      {
+        "field": "gross_oas_per_recipient",
+        "type": "quantitative",
+        "title": "Gross OAS per recipient",
+        "format": "$,.0f"
+      },
+      {
+        "field": "repayment_per_oas_recipient",
+        "type": "quantitative",
+        "title": "Social-benefit repayment per OAS recipient",
+        "format": "$,.0f"
+      },
+      {
+        "field": "oas_returns",
+        "type": "quantitative",
+        "title": "Returns reporting OAS",
+        "format": ",.0f"
+      }
+    ]
+  },
+  "usermeta": {
+    "source": "https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/statistics-income-statistics/t1-final-statistics/2024-tax-year.html",
+    "source_title": "Canada Revenue Agency, 2024 T1 Final Statistics, table 2",
+    "source_data": "https://www.canada.ca/content/dam/cra-arc/prog-policy/stats/t1-final-stats/2024-tax-year/tbl2_ac_en.csv",
+    "method": "For each CRA total-income band, divides line 11300 Old age security pension dollars by OAS-reporting returns, then subtracts line 23500 Social benefits repayment dollars per OAS-reporting return. The result is an aggregate proxy, not an individual benefit schedule: line 23500 also includes repayments of other social benefits, and CRA's total-income bands are not the net-income test used to calculate OAS recovery."
+  }
+}

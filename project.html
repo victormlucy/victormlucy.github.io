@@ -24,64 +24,128 @@
     <main class="project-page">
         <p class="eyebrow">PP434 · Data project</p>
         <h1>Effectiveness of Canada's Old Age Security System</h1>
-        <p class="project-lead">Interactive exhibits on OAS spending and income-based recovery tax.</p>
+        <p class="project-lead">Eight data-driven exhibits on OAS spending, targeting, and demographic context.</p>
         <div class="portfolio-meta">
             <a href="https://github.com/victormlucy/victormlucy.github.io">GitHub repository</a>
-            <a href="https://github.com/victormlucy/victormlucy.github.io/blob/main/major_transfers_to_persons_tidy.csv">Spending dataset (CSV)</a>
+            <a href="#data-sources">Data sources</a>
         </div>
 
         <section class="project-exhibits" aria-label="Project visualisations">
             <article class="project-exhibit">
                 <div class="exhibit-heading">
-                    <p class="eyebrow">01 · Spending over time</p>
-                    <h2>OAS spending has risen in nominal dollars</h2>
+                    <p class="eyebrow">01 · Poverty by age</p>
+                    <h2>Low-income rates differ by age</h2>
                 </div>
                 <figure>
-                    <div class="project-chart" data-chart-spec="assignments/project/oas-spending.json">
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-poverty-by-age.json">
                         <p class="chart-status">Loading chart…</p>
                     </div>
                     <figcaption>
-                        <span>Annual federal transfer amounts in nominal billions of Canadian dollars. The latest fiscal year is shown as supplied; check the CSV source notes before treating it as a final actual.</span>
-                        <a href="assignments/project/oas-spending.json">View Vega-Lite specification</a>
+                        <span>Market Basket Measure (2023 base), Canada, 2020–2024. Hover for the published data-quality flag. <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110013501">Source table</a> · <a href="project_data/oas-poverty-by-age.csv">CSV extract</a></span>
+                        <a href="assignments/project/oas-poverty-by-age.json">View Vega-Lite specification</a>
                     </figcaption>
                 </figure>
             </article>
 
             <article class="project-exhibit">
                 <div class="exhibit-heading">
-                    <p class="eyebrow">02 · Relative growth</p>
-                    <h2>How the transfer series changed from their starting levels</h2>
+                    <p class="eyebrow">02 · Federal transfers</p>
+                    <h2>OAS is one of the largest statutory transfers</h2>
                 </div>
                 <figure>
-                    <div class="project-chart" data-chart-spec="assignments/project/oas-indexed.json">
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-largest-programs.json">
                         <p class="chart-status">Loading chart…</p>
                     </div>
                     <figcaption>
-                        <span>Each series is indexed to its first observation (first year = 100). This compares nominal totals, not real purchasing power or per-person benefits.</span>
-                        <a href="assignments/project/oas-indexed.json">View Vega-Lite specification</a>
+                        <span>Selected large statutory transfer lines in the 2026–27 Main Estimates. Debt interest and total budget lines are excluded. <a href="https://open.canada.ca/data/dataset/a35cf382-690c-4221-a971-cf0fd189a46f">GC InfoBase dataset</a> · <a href="project_data/oas-major-programs-2026-27.csv">CSV extract</a></span>
+                        <a href="assignments/project/oas-largest-programs.json">View Vega-Lite specification</a>
                     </figcaption>
                 </figure>
             </article>
 
             <article class="project-exhibit">
                 <div class="exhibit-heading">
-                    <p class="eyebrow">03 · Program comparison</p>
-                    <h2>OAS is the largest of these selected transfer categories</h2>
+                    <p class="eyebrow">03 · OAS cost and projections</p>
+                    <h2>The basic OAS pension is projected near 2% of GDP</h2>
                 </div>
                 <figure>
-                    <div class="project-chart" data-chart-spec="assignments/project/oas-latest.json">
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-cost-gdp.json">
                         <p class="chart-status">Loading chart…</p>
                     </div>
                     <figcaption>
-                        <span>Latest fiscal year in the CSV. These categories are not the whole federal budget; children's benefits are not a measure of childcare spending.</span>
-                        <a href="assignments/project/oas-latest.json">View Vega-Lite specification</a>
+                        <span>Historical and actuarial expenditure as a share of GDP. The total programme series includes GIS and Allowance; projected values are dashed. <a href="https://www.osfi-bsif.gc.ca/en/oca/actuarial-reports/actuarial-report-19th-old-age-security-program-31-december-2024">OSFI report</a> · <a href="project_data/oas-cost-share-gdp.csv">CSV extract</a></span>
+                        <a href="assignments/project/oas-cost-gdp.json">View Vega-Lite specification</a>
                     </figcaption>
                 </figure>
             </article>
 
             <article class="project-exhibit">
                 <div class="exhibit-heading">
-                    <p class="eyebrow">04 · Interactive benefit model</p>
+                    <p class="eyebrow">04 · Demographic context</p>
+                    <h2>Fewer working-age people for each person aged 65+</h2>
+                </div>
+                <figure>
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-worker-retiree-ratio.json">
+                        <p class="chart-status">Loading chart…</p>
+                    </div>
+                    <figcaption>
+                        <span>Population aged 20–64 divided by population aged 65+. The projection uses Statistics Canada's M1 medium-growth scenario; this is not an employment or contributor count. <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000501">Historical data</a> · <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710005701">Projection data</a> · <a href="project_data/oas-worker-retiree-ratio.csv">CSV extract</a></span>
+                        <a href="assignments/project/oas-worker-retiree-ratio.json">View Vega-Lite specification</a>
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article class="project-exhibit">
+                <div class="exhibit-heading">
+                    <p class="eyebrow">05 · CRA income bands</p>
+                    <h2>Estimated net OAS falls at higher reported incomes</h2>
+                </div>
+                <figure>
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-cra-income-bands.json">
+                        <p class="chart-status">Loading chart…</p>
+                    </div>
+                    <figcaption>
+                        <span>Aggregate estimate from 2024 T1 returns: OAS pension less reported social-benefit repayments by CRA total-income band. Repayments also include other benefits, and the income bands are not the recovery-tax test. <a href="https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/statistics-income-statistics/t1-final-statistics/2024-tax-year.html">CRA source</a> · <a href="project_data/oas-cra-net-by-income.csv">CSV extract</a></span>
+                        <a href="assignments/project/oas-cra-income-bands.json">View Vega-Lite specification</a>
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article class="project-exhibit">
+                <div class="exhibit-heading">
+                    <p class="eyebrow">06 · Household wealth</p>
+                    <h2>Median net worth varies across age groups</h2>
+                </div>
+                <figure>
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-net-worth-by-age.json">
+                        <p class="chart-status">Loading chart…</p>
+                    </div>
+                    <figcaption>
+                        <span>Survey of Financial Security medians in 2023 dollars. Age is that of the major income earner; public pension entitlements are excluded. <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110001601">Source table</a> · <a href="project_data/oas-net-worth-by-age.csv">CSV extract</a></span>
+                        <a href="assignments/project/oas-net-worth-by-age.json">View Vega-Lite specification</a>
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article class="project-exhibit">
+                <div class="exhibit-heading">
+                    <p class="eyebrow">07 · Longevity</p>
+                    <h2>Life expectancy at age 65 has increased</h2>
+                </div>
+                <figure>
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-life-expectancy-65.json">
+                        <p class="chart-status">Loading chart…</p>
+                    </div>
+                    <figcaption>
+                        <span>Statistics Canada's three-year life-table estimates for Canada, 1980/1982–2022/2024. Years shown are the midpoints of those periods. <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310011401">Source table</a> · <a href="project_data/oas-life-expectancy-age65.csv">CSV extract</a></span>
+                        <a href="assignments/project/oas-life-expectancy-65.json">View Vega-Lite specification</a>
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article class="project-exhibit">
+                <div class="exhibit-heading">
+                    <p class="eyebrow">08 · Interactive benefit model</p>
                     <h2>Explore how income, clawback rate, and household status affect OAS</h2>
                 </div>
                 <figure>
@@ -89,53 +153,17 @@
                         <p class="chart-status">Loading interactive chart…</p>
                     </div>
                     <figcaption>
-                        <span>Choose individual or household, then adjust the threshold and clawback rate. Household mode assumes equal income for two recipients and doubles the threshold and modeled benefit; actual OAS recovery is assessed using each person's income. The default uses the 2025 individual threshold and rate. This simplified age 65–74 model excludes residency, partial-pension and other adjustments.</span>
+                        <span>Choose individual or household, then adjust the threshold and clawback rate. Household mode assumes equal income for two recipients and doubles the threshold and modeled benefit; actual OAS recovery is assessed using each person's income. The default uses the 2025 individual threshold and rate. This simplified age 65–74 model excludes residency, partial-pension and other adjustments. <a href="https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/recovery-tax.html">Policy source</a></span>
                         <a href="assignments/project/oas-benefit-by-income.json">View Vega-Lite specification</a>
-                    </figcaption>
-                </figure>
-            </article>
-
-            <article class="project-exhibit">
-                <div class="exhibit-heading">
-                    <p class="eyebrow">05 · Household scenario</p>
-                    <h2>A couple's OAS is tested person by person</h2>
-                </div>
-                <figure>
-                    <div class="project-chart" data-chart-spec="assignments/project/oas-household.json">
-                        <p class="chart-status">Loading chart…</p>
-                    </div>
-                    <figcaption>
-                        <span>Illustrative incomes of $80,000 and $120,000. Recovery is calculated separately for each person, not against combined household income.</span>
-                        <a href="assignments/project/oas-household.json">View Vega-Lite specification</a>
-                    </figcaption>
-                </figure>
-            </article>
-
-            <article class="project-exhibit">
-                <div class="exhibit-heading">
-                    <p class="eyebrow">06 · Policy scenario</p>
-                    <h2>Compare estimated OAS at alternative clawback rates</h2>
-                </div>
-                <figure>
-                    <div class="project-chart" data-chart-spec="assignments/project/oas-rate-scenarios.json">
-                        <p class="chart-status">Loading chart…</p>
-                    </div>
-                    <figcaption>
-                        <span>Rates of 15%, 20% and 25%; the higher rates are scenarios, not current policy. Hover over a line to compare income and modeled annual OAS.</span>
-                        <a href="assignments/project/oas-rate-scenarios.json">View Vega-Lite specification</a>
                     </figcaption>
                 </figure>
             </article>
         </section>
 
-        <section class="project-sources" aria-labelledby="sources-heading">
+        <section class="project-sources" id="data-sources" aria-labelledby="sources-heading">
             <h2 id="sources-heading">Data and policy sources</h2>
-            <ul>
-                <li><a href="major_transfers_to_persons_tidy.csv">Historical transfer series (CSV in this repository)</a> · its original source and latest-year status are not recorded in the file.</li>
-                <li><a href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2025/part-2.html#tbl10">Department of Finance Canada: Fiscal Reference Tables 2025, table 10 (Major transfers to persons)</a> · compare this primary source with the repository extract.</li>
-                <li><a href="https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/recovery-tax.html">Government of Canada: OAS recovery tax rates and income thresholds</a>.</li>
-            </ul>
-            <p class="source-method">Each chart links to its Vega-Lite JSON specification, which records its data URL, source link and transformation. The spending charts read the repository CSV. Verify that file against the Department of Finance table and confirm its latest-year status. The policy model uses the published recovery-tax thresholds. Serve the site over HTTP(S) for chart data requests to work.</p>
+            <p>Each exhibit is rendered with Vega Embed. Its linked JSON specification records the source table or dataset, data URL, and transformation; the linked CSV is the chart-ready extract. StatCan source tables: <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110013501">low income by age</a>, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000501">population estimates</a>, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710005701">population projections</a>, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110001601">net worth</a>, and <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310011401">life expectancy</a>. Other sources: <a href="https://open.canada.ca/data/dataset/e4f16feb-dc6f-438f-9d76-330f9e2251f5">2026–27 Main Estimates</a>, the <a href="https://www.osfi-bsif.gc.ca/en/oca/actuarial-reports/actuarial-report-19th-old-age-security-program-31-december-2024">OSFI 19th Actuarial Report</a>, and <a href="https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/statistics-income-statistics/t1-final-statistics/2024-tax-year.html">CRA 2024 T1 Final Statistics</a>.</p>
+            <p class="source-method">The prose draft is not included here. Serve the site over HTTP(S) so Vega Embed can load the local CSV extracts.</p>
         </section>
     </main>
 
