@@ -9,8 +9,8 @@
       "value": 15,
       "bind": {
         "input": "range",
-        "min": 0,
-        "max": 30,
+        "min": 15,
+        "max": 45,
         "step": 1,
         "name": "Clawback rate (%)"
       }
