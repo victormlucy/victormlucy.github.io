@@ -6,19 +6,24 @@
   "params": [
     {
       "name": "clawbackRate",
-      "value": 15,
-      "bind": {
-        "input": "range",
-        "min": 15,
-        "max": 45,
-        "step": 1,
-        "name": "Clawback rate (%)"
-      }
+      "value": 15
+    },
+    {
+      "name": "clawbackThreshold",
+      "value": 93454
+    },
+    {
+      "name": "householdSize",
+      "value": 1
     }
   ],
   "transform": [
     {
-      "calculate": "datum.income > 93454 ? max(0, 8791.2 - (datum.income - 93454) * clawbackRate / 100) : 8791.2",
+      "calculate": "max(datum.income, clawbackThreshold)",
+      "as": "income_display"
+    },
+    {
+      "calculate": "datum.income_display > clawbackThreshold ? max(0, 8791.2 * householdSize - (datum.income_display - clawbackThreshold) * clawbackRate / 100) : 8791.2 * householdSize",
       "as": "oas_received"
     },
     {
@@ -29,23 +34,22 @@
   "mark": {
     "type": "line",
     "strokeWidth": 3,
-    "point": {
-      "filled": true,
-      "size": 18
-    }
+    "clip": true
   },
   "encoding": {
     "x": {
-      "field": "income",
+      "field": "income_display",
       "type": "quantitative",
       "scale": {
-        "domain": [
-          0,
-          200000
-        ]
+        "domainMin": {
+          "expr": "clawbackThreshold"
+        },
+        "domainMax": {
+          "expr": "clawbackThreshold + (8791.2 * householdSize / (clawbackRate / 100)) + (8000 * householdSize)"
+        }
       },
       "axis": {
-        "title": "Individual net income (CAD)",
+        "title": "Income (CAD)",
         "format": "$,.0f"
       }
     },
@@ -53,10 +57,10 @@
       "field": "oas_received",
       "type": "quantitative",
       "scale": {
-        "domain": [
-          0,
-          9500
-        ],
+        "domainMin": 0,
+        "domainMax": {
+          "expr": "9500 * householdSize"
+        },
         "zero": true
       },
       "axis": {
@@ -69,9 +73,9 @@
     },
     "tooltip": [
       {
-        "field": "income",
+        "field": "income_display",
         "type": "quantitative",
-        "title": "Individual net income",
+        "title": "Income",
         "format": "$,.0f"
       },
       {
@@ -90,6 +94,6 @@
   },
   "usermeta": {
     "source": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/recovery-tax.html",
-    "method": "Uses the 2025 income-year minimum threshold of $93,454 and the age 65-74 full-recovery threshold of $152,062. The implied baseline amount is ($152,062 - $93,454) x 15% = $8,791.20. The slider applies alternative rates to that fixed baseline; this is a simplified model, not an individual's official payment calculation."
+    "method": "Uses the 2025 income-year minimum threshold of $93,454 and the age 65-74 full-recovery threshold of $152,062 as the individual default schedule. The implied baseline annual OAS amount is ($152,062 - $93,454) x 15% = $8,791.20. Household mode assumes two recipients with equally split income, doubles the threshold and baseline OAS, and applies the same recovery rate to total income above the combined threshold. The threshold and rate controls vary those assumptions; this is a simplified model, not an official payment calculation."
   }
 }
