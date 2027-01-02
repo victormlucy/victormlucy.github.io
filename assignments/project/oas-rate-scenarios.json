@@ -1,0 +1,96 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "values": []
+  },
+  "transform": [
+    {
+      "calculate": "(152062 - 93454) * 0.15",
+      "as": "baseline_oas"
+    },
+    {
+      "calculate": "min(max(0, datum.income - 93454) * datum.rate / 100, datum.baseline_oas)",
+      "as": "recovery_tax"
+    },
+    {
+      "calculate": "datum.baseline_oas - datum.recovery_tax",
+      "as": "oas_received"
+    }
+  ],
+  "mark": {
+    "type": "line",
+    "strokeWidth": 3
+  },
+  "encoding": {
+    "x": {
+      "field": "income",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          200000
+        ]
+      },
+      "axis": {
+        "title": "Individual net income (CAD)",
+        "format": "$,.0f"
+      }
+    },
+    "y": {
+      "field": "oas_received",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          9500
+        ],
+        "zero": true
+      },
+      "axis": {
+        "title": "Modeled annual OAS after recovery tax (CAD)",
+        "format": "$,.0f"
+      }
+    },
+    "color": {
+      "field": "rate",
+      "type": "ordinal",
+      "title": "Clawback rate",
+      "scale": {
+        "domain": [
+          15,
+          20,
+          25
+        ],
+        "range": [
+          "#e66a1e",
+          "#287c79",
+          "#8a745f"
+        ]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "income",
+        "type": "quantitative",
+        "title": "Individual net income",
+        "format": "$,.0f"
+      },
+      {
+        "field": "rate",
+        "type": "quantitative",
+        "title": "Clawback rate (%)",
+        "format": ".0f"
+      },
+      {
+        "field": "oas_received",
+        "type": "quantitative",
+        "title": "Modeled annual OAS",
+        "format": "$,.2f"
+      }
+    ]
+  },
+  "usermeta": {
+    "source": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/recovery-tax.html",
+    "method": "Compares 15%, 20% and 25% recovery rates using the 2025 income-year threshold and a fixed schedule-implied baseline OAS amount. Rates above 15% are scenarios, not current policy."
+  }
+}

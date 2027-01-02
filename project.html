@@ -4,34 +4,146 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A project comparing England's council-tax bands with today's home values." data-i18n-content="projectPageDescription">
-    <title data-i18n-title="projectPageTitle">Project | Victor M. Lucy</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Interactive exhibits on the cost and income testing of Canada's Old Age Security program.">
+    <title>Canada's Old Age Security | Victor M. Lucy</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="project.css?v=2">
 </head>
 
 <body>
     <header>
         <a class="site-name" href="index.html" aria-label="Victor M. Lucy"><span class="wordmark-first" aria-hidden="true">Victor</span><span class="wordmark-middle" aria-hidden="true">M.</span><span class="wordmark-last" aria-hidden="true">Lucy</span></a>
-        <nav aria-label="Main navigation" data-i18n-aria-label="mainNavigation">
-            <a href="index.html" data-i18n="navHome">Home</a>
-            <a href="about.html" data-i18n="navAbout">About</a>
-            <a href="projects.html" aria-current="page" data-i18n="navProjects">Projects</a>
-            <a href="cv.html" data-i18n="navCV">CV</a>
-            <a href="contact.html" data-i18n="navContact">Contact</a>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="project.html" aria-current="page">Project</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="contact.html">Contact</a>
         </nav>
-        <label class="language-switcher">
-            <span data-i18n="languageLabel">Language</span>
-            <select data-language-select aria-label="Select language" data-i18n-aria-label="selectLanguage">
-                <option value="en">English</option>
-                <option value="es">Español</option>
-                <option value="fr">Français</option>
-            </select>
-        </label>
     </header>
 
     <main class="project-page">
-        <p class="page-breadcrumb"><a href="projects.html" data-i18n="navProjects">Projects</a> / <a href="portfolio.html" data-i18n="portfolioLink">Portfolio</a> / <span data-i18n="projectLink">Project</span></p>
-        <p class="eyebrow" data-i18n="projectPageEyebrow">PP434 · Data project</p>
-        <h1 data-i18n="projectPageHeading">Effectiveness of Canada's Old Age Security System</h1>
-        <p class="project-lead" data-i18n="projectPageLead">This project analyses the effectiveness of Canada's Old Age Security system in targeting low-income seniors and how it affects generational fairness.</p>
-        <p class="project-status" data-i18n="projectPageStatus">In progress · Autumn 2026</p>
+        <p class="eyebrow">PP434 · Data project</p>
+        <h1>Effectiveness of Canada's Old Age Security System</h1>
+        <p class="project-lead">Interactive exhibits on OAS spending and income-based recovery tax.</p>
+        <div class="portfolio-meta">
+            <a href="https://github.com/victormlucy/victormlucy.github.io">GitHub repository</a>
+            <a href="https://github.com/victormlucy/victormlucy.github.io/blob/main/major_transfers_to_persons_tidy.csv">Spending dataset (CSV)</a>
+        </div>
+
+        <section class="project-exhibits" aria-label="Project visualisations">
+            <article class="project-exhibit">
+                <div class="exhibit-heading">
+                    <p class="eyebrow">01 · Spending over time</p>
+                    <h2>OAS spending has risen in nominal dollars</h2>
+                </div>
+                <figure>
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-spending.json">
+                        <p class="chart-status">Loading chart…</p>
+                    </div>
+                    <figcaption>
+                        <span>Annual federal transfer amounts in nominal billions of Canadian dollars. The latest fiscal year is shown as supplied; check the CSV source notes before treating it as a final actual.</span>
+                        <a href="assignments/project/oas-spending.json">View Vega-Lite specification</a>
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article class="project-exhibit">
+                <div class="exhibit-heading">
+                    <p class="eyebrow">02 · Relative growth</p>
+                    <h2>How the transfer series changed from their starting levels</h2>
+                </div>
+                <figure>
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-indexed.json">
+                        <p class="chart-status">Loading chart…</p>
+                    </div>
+                    <figcaption>
+                        <span>Each series is indexed to its first observation (first year = 100). This compares nominal totals, not real purchasing power or per-person benefits.</span>
+                        <a href="assignments/project/oas-indexed.json">View Vega-Lite specification</a>
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article class="project-exhibit">
+                <div class="exhibit-heading">
+                    <p class="eyebrow">03 · Program comparison</p>
+                    <h2>OAS is the largest of these selected transfer categories</h2>
+                </div>
+                <figure>
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-latest.json">
+                        <p class="chart-status">Loading chart…</p>
+                    </div>
+                    <figcaption>
+                        <span>Latest fiscal year in the CSV. These categories are not the whole federal budget; children's benefits are not a measure of childcare spending.</span>
+                        <a href="assignments/project/oas-latest.json">View Vega-Lite specification</a>
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article class="project-exhibit">
+                <div class="exhibit-heading">
+                    <p class="eyebrow">04 · Interactive benefit model</p>
+                    <h2>Change the clawback rate and see how OAS changes with income</h2>
+                </div>
+                <figure>
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-benefit-by-income.json">
+                        <p class="chart-status">Loading interactive chart…</p>
+                    </div>
+                    <figcaption>
+                        <span>Use the rate control beneath the chart, then hover over the line for estimated annual OAS at that income. This simplified age 65–74 model uses the amount implied by the 2025 full-recovery threshold; it excludes residency, partial-pension and other adjustments.</span>
+                        <a href="assignments/project/oas-benefit-by-income.json">View Vega-Lite specification</a>
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article class="project-exhibit">
+                <div class="exhibit-heading">
+                    <p class="eyebrow">05 · Household scenario</p>
+                    <h2>A couple's OAS is tested person by person</h2>
+                </div>
+                <figure>
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-household.json">
+                        <p class="chart-status">Loading chart…</p>
+                    </div>
+                    <figcaption>
+                        <span>Illustrative incomes of $80,000 and $120,000. Recovery is calculated separately for each person, not against combined household income.</span>
+                        <a href="assignments/project/oas-household.json">View Vega-Lite specification</a>
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article class="project-exhibit">
+                <div class="exhibit-heading">
+                    <p class="eyebrow">06 · Policy scenario</p>
+                    <h2>Compare estimated OAS at alternative clawback rates</h2>
+                </div>
+                <figure>
+                    <div class="project-chart" data-chart-spec="assignments/project/oas-rate-scenarios.json">
+                        <p class="chart-status">Loading chart…</p>
+                    </div>
+                    <figcaption>
+                        <span>Rates of 15%, 20% and 25%; the higher rates are scenarios, not current policy. Hover over a line to compare income and modeled annual OAS.</span>
+                        <a href="assignments/project/oas-rate-scenarios.json">View Vega-Lite specification</a>
+                    </figcaption>
+                </figure>
+            </article>
+        </section>
+
+        <section class="project-sources" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Data and policy sources</h2>
+            <ul>
+                <li><a href="major_transfers_to_persons_tidy.csv">Historical transfer series (CSV in this repository)</a> · its original source and latest-year status are not recorded in the file.</li>
+                <li><a href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2025/part-2.html#tbl10">Department of Finance Canada: Fiscal Reference Tables 2025, table 10 (Major transfers to persons)</a> · compare this primary source with the repository extract.</li>
+                <li><a href="https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/recovery-tax.html">Government of Canada: OAS recovery tax rates and income thresholds</a>.</li>
+            </ul>
+            <p class="source-method">Each chart links to its Vega-Lite JSON specification, which records its data URL, source link and transformation. The spending charts read the repository CSV. Verify that file against the Department of Finance table and confirm its latest-year status. The policy model uses the published recovery-tax thresholds. Serve the site over HTTP(S) for chart data requests to work.</p>
+        </section>
+    </main>
+
+    <footer><span class="wordmark footer-wordmark" aria-label="Victor M. Lucy"><span class="wordmark-first" aria-hidden="true">Victor</span><span class="wordmark-middle" aria-hidden="true">M.</span><span class="wordmark-last" aria-hidden="true">Lucy</span></span></footer>
+    <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+    <script src="project.js"></script>
+</body>
+
+</html>

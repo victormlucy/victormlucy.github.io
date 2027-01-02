@@ -1,0 +1,129 @@
+.project-page > h1 {
+    max-width: 20ch;
+}
+
+.project-exhibits {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+.project-exhibit,
+.project-sources {
+    min-width: 0;
+    padding: clamp(1.2rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 0.2rem;
+    background: var(--surface);
+}
+
+.exhibit-heading {
+    margin-bottom: 1rem;
+}
+
+.exhibit-heading .eyebrow {
+    margin-bottom: 0.55rem;
+}
+
+.exhibit-heading h2 {
+    margin-bottom: 0;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.project-exhibit figure {
+    margin: 0;
+}
+
+.project-chart {
+    min-height: 18rem;
+}
+
+.project-chart .vega-embed,
+.project-chart svg {
+    max-width: 100%;
+}
+
+.project-chart .vega-embed {
+    width: 100%;
+}
+
+.project-chart .vega-bindings {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem 1.25rem;
+    margin-top: 0.8rem;
+    padding: 0.8rem 1rem 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 0.9rem;
+}
+
+.project-chart .vega-bindings label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 650;
+}
+
+.project-chart .vega-bindings input[type="range"] {
+    width: min(18rem, 52vw);
+    accent-color: var(--accent);
+}
+
+.project-exhibit figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin-top: 0.8rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.project-exhibit figcaption span {
+    flex: 1 1 30rem;
+}
+
+.project-exhibit figcaption a {
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.chart-status {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.chart-error {
+    padding: 1rem;
+    border-left: 3px solid var(--accent);
+    background: var(--soft-accent);
+    color: var(--ink);
+}
+
+.project-sources {
+    margin-top: 1.5rem;
+}
+
+.project-sources h2 {
+    font-size: 1.3rem;
+}
+
+.project-sources ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.project-sources li,
+.source-method {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.source-method {
+    margin: 1rem 0 0;
+}

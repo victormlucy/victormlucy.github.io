@@ -1,0 +1,95 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "values": []
+  },
+  "params": [
+    {
+      "name": "clawbackRate",
+      "value": 15,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "name": "Clawback rate (%)"
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "datum.income > 93454 ? max(0, 8791.2 - (datum.income - 93454) * clawbackRate / 100) : 8791.2",
+      "as": "oas_received"
+    },
+    {
+      "calculate": "clawbackRate",
+      "as": "clawback_rate"
+    }
+  ],
+  "mark": {
+    "type": "line",
+    "strokeWidth": 3,
+    "point": {
+      "filled": true,
+      "size": 18
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "income",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          200000
+        ]
+      },
+      "axis": {
+        "title": "Individual net income (CAD)",
+        "format": "$,.0f"
+      }
+    },
+    "y": {
+      "field": "oas_received",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          9500
+        ],
+        "zero": true
+      },
+      "axis": {
+        "title": "Modeled annual OAS after recovery tax (CAD)",
+        "format": "$,.0f"
+      }
+    },
+    "color": {
+      "value": "#e66a1e"
+    },
+    "tooltip": [
+      {
+        "field": "income",
+        "type": "quantitative",
+        "title": "Individual net income",
+        "format": "$,.0f"
+      },
+      {
+        "field": "oas_received",
+        "type": "quantitative",
+        "title": "Modeled annual OAS",
+        "format": "$,.2f"
+      },
+      {
+        "field": "clawback_rate",
+        "type": "quantitative",
+        "title": "Clawback rate (%)",
+        "format": ".0f"
+      }
+    ]
+  },
+  "usermeta": {
+    "source": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/recovery-tax.html",
+    "method": "Uses the 2025 income-year minimum threshold of $93,454 and the age 65-74 full-recovery threshold of $152,062. The implied baseline amount is ($152,062 - $93,454) x 15% = $8,791.20. The slider applies alternative rates to that fixed baseline; this is a simplified model, not an individual's official payment calculation."
+  }
+}

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Data visualisation exercises and charts by Victor M. Lucy." data-i18n-content="portfolioDescription">
     <title data-i18n-title="portfolioTitle">Portfolio | Victor M. Lucy</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
 
 <body>
@@ -14,28 +14,16 @@
         <a class="site-name" href="index.html" aria-label="Victor M. Lucy"><span class="wordmark-first" aria-hidden="true">Victor</span><span class="wordmark-middle" aria-hidden="true">M.</span><span class="wordmark-last" aria-hidden="true">Lucy</span></a>
         <nav aria-label="Main navigation" data-i18n-aria-label="mainNavigation">
             <a href="index.html" data-i18n="navHome">Home</a>
-            <a href="about.html" data-i18n="navAbout">About</a>
-            <a href="projects.html" aria-current="page" data-i18n="navProjects">Projects</a>
-            <a href="cv.html" data-i18n="navCV">CV</a>
+            <a href="project.html" data-i18n="projectLink">Project</a>
+            <a href="portfolio.html" aria-current="page" data-i18n="portfolioLink">Portfolio</a>
             <a href="contact.html" data-i18n="navContact">Contact</a>
         </nav>
-        <label class="language-switcher">
-            <span data-i18n="languageLabel">Language</span>
-            <select data-language-select aria-label="Select language" data-i18n-aria-label="selectLanguage">
-                <option value="en">English</option>
-                <option value="es">Español</option>
-                <option value="fr">Français</option>
-            </select>
-        </label>
     </header>
 
     <main class="portfolio">
-        <p class="page-breadcrumb"><a href="projects.html" data-i18n="navProjects">Projects</a> / <span data-i18n="portfolioLink">Portfolio</span></p>
-        <p class="eyebrow" data-i18n="portfolioCourse">PP434 · Automated Data Visualisation for Policymaking</p>
         <h1 data-i18n="portfolioHeading">Portfolio</h1>
-        <p class="portfolio-intro" data-i18n="portfolioIntro">A collection of data visualisation exercises from my LSE MPA coursework. I’ll add new charts as the portfolio develops.</p>
+        <p class="portfolio-intro" data-i18n="portfolioIntro">Ten coding challenges for PP434: Automated Data Visualization for Policymaking.</p>
         <div class="portfolio-meta">
-            <span data-i18n="portfolioPeriod">Autumn 2026</span>
             <a href="https://github.com/victormlucy/victormlucy.github.io" data-i18n="portfolioCodeData">GitHub Repository</a>
         </div>
 
@@ -48,7 +36,9 @@
                     <div class="chart-render" data-chart-spec="assignments/week-1/wk1_chart1.json" data-chart-kind="country-gdp">
                         <p class="chart-status" data-i18n="chartLoading">Loading chart…</p>
                     </div>
-                    <figcaption><a href="assignments/week-1/wk1_chart1.json" data-i18n="chartSpecLink">View chart specification</a></figcaption>
+                    <figcaption>
+                        <span data-i18n="portfolioChart1Source">Source: World Bank data via Economics Observatory.</span>
+                        <a href="assignments/week-1/wk1_chart1.json" data-i18n="chartSpecLink">View chart specification</a></figcaption>
                 </figure>
 
                 <figure class="portfolio-chart">
@@ -104,7 +94,13 @@
 
         <section class="portfolio-section" aria-labelledby="cc-5-heading">
             <h2 id="cc-5-heading">CC.5 Accessing data: (1) API, (2) Scraper </h2>
-            <p data-i18n="portfolioToFollow">To follow.</p>
+            <figure class="portfolio-chart">
+                <h3>Canadian federal transfers by benefit type</h3>
+                <div class="chart-render" data-chart-spec="assignments/week-5/Canadian federal transfers by benefit.json">
+                    <p class="chart-status">Loading chart…</p>
+                </div>
+                </figcaption>
+            </figure>
         </section>
 
         <section class="portfolio-section" aria-labelledby="cc-6-heading">
@@ -117,8 +113,23 @@
             <p data-i18n="portfolioToFollow">To follow.</p>
         </section>
 
+        <section class="portfolio-section" aria-labelledby="cc-8-heading">
+            <h2 id="cc-8-heading">CC.8 Big Data. Extracting a story from millions of prices</h2>
+            <p data-i18n="portfolioToFollow">To follow.</p>
+        </section>
+
+        <section class="portfolio-section" aria-labelledby="cc-9-heading">
+            <h2 id="cc-9-heading">CC.9 Two interactive charts</h2>
+            <p data-i18n="portfolioToFollow">To follow.</p>
+        </section>
+
+        <section class="portfolio-section" aria-labelledby="cc-10-heading">
+            <h2 id="cc-10-heading">CC10. Advanced Analysis and Machine Learning </h2>
+            <p data-i18n="portfolioToFollow">To follow.</p>
+        </section>
+    </main>
+
     <footer><span class="wordmark footer-wordmark" aria-label="Victor M. Lucy"><span class="wordmark-first" aria-hidden="true">Victor</span><span class="wordmark-middle" aria-hidden="true">M.</span><span class="wordmark-last" aria-hidden="true">Lucy</span></span></footer>
-    <script src="translations.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
@@ -145,23 +156,22 @@
             const plotWidth = Math.max(180, Math.floor(container.clientWidth - 24));
 
             spec.width = Math.min(spec.width || 420, plotWidth);
-            spec.title = null;
             spec.config = {
                 ...spec.config,
                 view: { stroke: null },
                 axis: {
                     ...spec.config?.axis,
-                    domainColor: "#dce5e2",
-                    gridColor: "#dce5e2",
-                    labelColor: "#60717a",
-                    titleColor: "#172d3a",
-                    labelFont: "Inter, Avenir, sans-serif",
-                    titleFont: "Inter, Avenir, sans-serif"
+                    domainColor: "#eadfd5",
+                    gridColor: "#eadfd5",
+                    labelColor: "#6b625b",
+                    titleColor: "#28221e",
+                    labelFont: "Avenir Next, Avenir, Arial, sans-serif",
+                    titleFont: "Avenir Next, Avenir, Arial, sans-serif"
                 }
             };
 
             if (container.dataset.chartKind === "country-gdp") {
-                spec.mark.color = "#a94f12";
+                spec.mark.color = "#e66a1e";
                 spec.encoding.x.title = axisLabels.country || "Country";
                 spec.encoding.y.title = axisLabels.gdp || "GDP per capita";
             } else if (container.dataset.chartKind === "gdp-over-time") {
@@ -171,7 +181,7 @@
             }
 
             container.replaceChildren();
-            await vegaEmbed(container, spec, { actions: false, renderer: "svg" });
+            await vegaEmbed(container, spec, { actions: true, renderer: "svg" });
         }
 
         function showChartError(container, error) {
@@ -188,11 +198,6 @@
             renderChart(container).catch((error) => showChartError(container, error));
         });
 
-        document.querySelector("[data-language-select]")?.addEventListener("change", () => {
-            chartSpecs.forEach((container) => {
-                renderChart(container).catch((error) => showChartError(container, error));
-            });
-        });
     </script>
 </body>
 </html>

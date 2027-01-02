@@ -1,0 +1,99 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "values": [
+      {
+        "person": "Person 1",
+        "income": 80000,
+        "full_recovery_threshold": 152062
+      },
+      {
+        "person": "Person 2",
+        "income": 120000,
+        "full_recovery_threshold": 152062
+      }
+    ]
+  },
+  "transform": [
+    {
+      "calculate": "(datum.full_recovery_threshold - 93454) * 0.15",
+      "as": "baseline_oas"
+    },
+    {
+      "calculate": "min(max(0, datum.income - 93454) * 0.15, datum.baseline_oas)",
+      "as": "recovery_tax"
+    },
+    {
+      "calculate": "datum.baseline_oas - datum.recovery_tax",
+      "as": "oas_received"
+    }
+  ],
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 3
+  },
+  "encoding": {
+    "y": {
+      "field": "person",
+      "type": "nominal",
+      "axis": {
+        "title": null
+      }
+    },
+    "x": {
+      "field": "oas_received",
+      "type": "quantitative",
+      "scale": {
+        "zero": true
+      },
+      "axis": {
+        "title": "Modeled annual OAS after recovery tax (CAD)",
+        "format": "$,.0f"
+      }
+    },
+    "color": {
+      "field": "person",
+      "type": "nominal",
+      "legend": null,
+      "scale": {
+        "domain": [
+          "Person 1",
+          "Person 2"
+        ],
+        "range": [
+          "#e66a1e",
+          "#287c79"
+        ]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "person",
+        "type": "nominal",
+        "title": "Recipient"
+      },
+      {
+        "field": "income",
+        "type": "quantitative",
+        "title": "Individual net income",
+        "format": "$,.0f"
+      },
+      {
+        "field": "recovery_tax",
+        "type": "quantitative",
+        "title": "Modeled recovery tax",
+        "format": "$,.2f"
+      },
+      {
+        "field": "oas_received",
+        "type": "quantitative",
+        "title": "Modeled annual OAS",
+        "format": "$,.2f"
+      }
+    ]
+  },
+  "usermeta": {
+    "source": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/recovery-tax.html",
+    "method": "Illustrative fixed incomes ($80,000 and $120,000). Each person's modeled recovery is calculated independently using the 2025 income-year recovery schedule. Thresholds and baseline annual OAS amount are documented in the companion interactive chart specification."
+  }
+}

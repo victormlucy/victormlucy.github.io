@@ -1,0 +1,99 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "major_transfers_to_persons_tidy.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "fiscal_year_start": "number",
+        "millions_cad": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "fiscal_year_start",
+          "as": "latest_year"
+        }
+      ]
+    },
+    {
+      "filter": "datum.fiscal_year_start === datum.latest_year"
+    },
+    {
+      "calculate": "datum.millions_cad / 1000",
+      "as": "billions_cad"
+    }
+  ],
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 3
+  },
+  "encoding": {
+    "y": {
+      "field": "benefit",
+      "type": "nominal",
+      "sort": "-x",
+      "axis": {
+        "title": null,
+        "labelLimit": 180
+      }
+    },
+    "x": {
+      "field": "billions_cad",
+      "type": "quantitative",
+      "scale": {
+        "zero": true
+      },
+      "axis": {
+        "title": "Nominal spending (billions CAD)",
+        "format": "$,.0f"
+      }
+    },
+    "color": {
+      "field": "benefit",
+      "type": "nominal",
+      "legend": null,
+      "scale": {
+        "domain": [
+          "Old Age Security",
+          "Children's benefits",
+          "Employment Insurance"
+        ],
+        "range": [
+          "#e66a1e",
+          "#287c79",
+          "#8a745f"
+        ]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "year",
+        "type": "nominal",
+        "title": "Fiscal year"
+      },
+      {
+        "field": "benefit",
+        "type": "nominal",
+        "title": "Transfer category"
+      },
+      {
+        "field": "billions_cad",
+        "type": "quantitative",
+        "title": "Nominal spending (billions CAD)",
+        "format": "$,.2f"
+      }
+    ]
+  },
+  "usermeta": {
+    "source": "https://github.com/victormlucy/victormlucy.github.io/blob/main/major_transfers_to_persons_tidy.csv",
+    "source_raw": "https://raw.githubusercontent.com/victormlucy/victormlucy.github.io/main/major_transfers_to_persons_tidy.csv",
+    "government_reference": "https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2025/part-2.html#tbl10",
+    "source_note": "The local CSV does not record its original source; verify its correspondence to the linked Fiscal Reference Table and the status of its latest year before publication.",
+    "method": "Filters to the maximum fiscal_year_start in the CSV and divides millions_cad by 1,000 for billions."
+  }
+}
