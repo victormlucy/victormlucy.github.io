@@ -1,6 +1,43 @@
 (() => {
     const chartContainers = [...document.querySelectorAll("[data-chart-spec]")];
 
+    function addLineHover(spec) {
+        const { mark, encoding, ...base } = spec;
+        const { x, y, tooltip } = encoding;
+
+        return {
+            ...base,
+            layer: [
+                { mark, encoding },
+                {
+                    transform: [{ aggregate: [], groupby: [x.field] }],
+                    mark: { type: "rule", color: "#6b625b", interactive: false, aria: false },
+                    encoding: {
+                        x,
+                        opacity: {
+                            condition: { param: "lineHover", empty: false, value: 0.7 },
+                            value: 0
+                        }
+                    }
+                },
+                {
+                    params: [{
+                        name: "lineHover",
+                        select: {
+                            type: "point",
+                            fields: [x.field],
+                            nearest: true,
+                            on: "pointerover",
+                            clear: "pointerout"
+                        }
+                    }],
+                    mark: { type: "point", opacity: 0, aria: false },
+                    encoding: { x, y, tooltip }
+                }
+            ]
+        };
+    }
+
     function addBenefitControls(container, view) {
         let householdSize = 1;
         let individualThreshold = 93454;
@@ -146,13 +183,17 @@
             throw new Error(`Could not load ${container.dataset.chartSpec}: ${response.status}`);
         }
 
-        const spec = await response.json();
+        let spec = await response.json();
 
         if (container.dataset.chartSpec.endsWith("oas-benefit-by-income.json")) {
             spec.data.values = Array.from({ length: 221 }, (_, index) => ({ income: index * 2000 }));
             spec.params.forEach((parameter) => {
                 delete parameter.bind;
             });
+        }
+
+        if (spec.mark?.type === "line") {
+            spec = addLineHover(spec);
         }
 
         spec.width = Math.max(220, Math.floor(container.clientWidth - 32));
